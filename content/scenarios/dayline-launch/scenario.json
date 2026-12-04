@@ -1,0 +1,1738 @@
+{
+  "id": "dayline-launch",
+  "version": 1,
+  "title": "The Dayline Card Launch",
+  "company": {
+    "name": "Borough & Bay",
+    "product": "Dayline",
+    "brand": "Dayline by Borough & Bay",
+    "pitch": "A credit card built for gig workers and freelancers, from a fintech app with 400,000 banking customers."
+  },
+  "playerRole": "VP of Product, Card Launch",
+  "intro": "You have one quarter, $2M, and four leaders who each think they know what matters most. A small closed beta of existing Borough & Bay banking customers is already testing early card accounts while a waitlist builds toward a week 12 launch target. Every two weeks, you make the call.",
+  "start": {
+    "budget": 2000,
+    "metrics": {
+      "readiness": 50,
+      "risk": 40,
+      "morale": 65,
+      "demand": 50
+    }
+  },
+  "displayBands": {
+    "good": [
+      {
+        "min": 85,
+        "label": "Excellent"
+      },
+      {
+        "min": 65,
+        "label": "Strong"
+      },
+      {
+        "min": 45,
+        "label": "Steady"
+      },
+      {
+        "min": 25,
+        "label": "Shaky"
+      },
+      {
+        "min": 0,
+        "label": "Critical"
+      }
+    ],
+    "risk": [
+      {
+        "min": 85,
+        "label": "Severe"
+      },
+      {
+        "min": 65,
+        "label": "High"
+      },
+      {
+        "min": 45,
+        "label": "Elevated"
+      },
+      {
+        "min": 25,
+        "label": "Moderate"
+      },
+      {
+        "min": 0,
+        "label": "Low"
+      }
+    ],
+    "trust": [
+      {
+        "min": 80,
+        "label": "Champion"
+      },
+      {
+        "min": 60,
+        "label": "Supportive"
+      },
+      {
+        "min": 45,
+        "label": "Neutral"
+      },
+      {
+        "min": 25,
+        "label": "Wary"
+      },
+      {
+        "min": 0,
+        "label": "Hostile"
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "id": "cfo",
+      "name": "Dana Okafor",
+      "role": "Chief Financial Officer",
+      "voice": "Dry, precise, thinks in payback periods. Respects people who bring numbers.",
+      "startTrust": 55,
+      "epilogue": {
+        "low": "Dana's quarterly memo mentions your launch once, under 'variance to plan.'",
+        "mid": "Dana signs off on next year's card budget, with a few questions attached.",
+        "high": "Dana asks you to present the launch economics to the board."
+      }
+    },
+    {
+      "id": "risk",
+      "name": "Priya Raman",
+      "role": "Chief Risk Officer",
+      "voice": "Calm, unhurried, never bluffs. Says no plainly and explains why.",
+      "startTrust": 45,
+      "epilogue": {
+        "low": "Priya adds your team to the quarterly risk review, permanently.",
+        "mid": "Priya's team approves the next card feature in the usual six weeks.",
+        "high": "Priya tells her team, 'Bring it to the product VP early. They listen.'"
+      }
+    },
+    {
+      "id": "eng",
+      "name": "Marcus Bell",
+      "role": "VP of Engineering",
+      "voice": "Protective of his team, allergic to surprise scope. Blunt, but fair.",
+      "startTrust": 60,
+      "epilogue": {
+        "low": "Two of Marcus's senior engineers quietly dust off their resumes the week after launch.",
+        "mid": "Marcus's team takes a long weekend, then starts on the backlog.",
+        "high": "Marcus asks to partner with you on the next launch before it's even funded."
+      }
+    },
+    {
+      "id": "sales",
+      "name": "Elena Cruz",
+      "role": "Head of Growth",
+      "voice": "Fast, competitive, quotes rival launches from memory. Hates leaving demand on the table.",
+      "startTrust": 55,
+      "epilogue": {
+        "low": "Elena starts pitching her own product ideas directly to the CEO.",
+        "mid": "Elena's team builds the post-launch campaign from your plan, mostly.",
+        "high": "Elena calls the launch 'the best go-to-market I've worked on' in the all-hands."
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "scope",
+      "turn": 1,
+      "weeks": "Weeks 1–2",
+      "title": "The Feature Fight",
+      "brief": "The launch plan targets week 12 with three headline features: an instant virtual card, 3% cashback on gas and delivery spend, and Early Pay, which lets cardholders spend their gig earnings before payout day. Marcus says all three means nights and weekends. Elena says Early Pay is the whole pitch.",
+      "takes": {
+        "cfo": "Whatever you pick, it has to fit inside two million.",
+        "risk": "Early Pay is a credit decision wearing a feature costume. It needs more review, not less.",
+        "eng": "Two features done well by week 12. Three is a coin flip.",
+        "sales": "Without Early Pay, we're just another cashback card."
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Ship all three",
+          "summary": "Keep the full pitch and ask the team to stretch.",
+          "tags": [
+            "speed",
+            "revenue"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": -15,
+              "morale": -10,
+              "demand": 12
+            },
+            "trust": {
+              "eng": -10,
+              "sales": 10,
+              "risk": -5
+            }
+          },
+          "resultText": "Elena's team starts teasing Early Pay to the waitlist. Marcus quietly cancels the team offsite."
+        },
+        {
+          "id": "B",
+          "label": "Make Early Pay a fast-follow",
+          "summary": "Launch with two features and add Early Pay after launch.",
+          "tags": [
+            "alignment",
+            "people"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": 10,
+              "morale": 5,
+              "demand": -6
+            },
+            "trust": {
+              "eng": 10,
+              "risk": 5,
+              "sales": -10
+            },
+            "setFlags": [
+              "early_pay_deferred"
+            ]
+          },
+          "resultText": "Marcus visibly relaxes. Elena rewrites the launch deck and doesn't hide her frustration."
+        },
+        {
+          "id": "C",
+          "label": "Keep all three, hire contractors",
+          "summary": "Spend $400K to add capacity instead of cutting scope.",
+          "tags": [
+            "revenue"
+          ],
+          "effect": {
+            "budget": -400,
+            "metrics": {
+              "demand": 10
+            },
+            "trust": {
+              "cfo": -15,
+              "eng": 5,
+              "sales": 8
+            },
+            "schedule": [
+              {
+                "eventId": "contractor_ramp",
+                "inTurns": 1
+              }
+            ]
+          },
+          "resultText": "Dana approves the spend with a long pause. A contractor firm promises a team in ten days."
+        }
+      ]
+    },
+    {
+      "id": "credit_lines",
+      "turn": 2,
+      "weeks": "Weeks 3–4",
+      "title": "The Credit Line Standoff",
+      "brief": "Underwriting needs a starting credit line for the closed beta and the upcoming launch. Priya wants $500 lines until Borough & Bay sees real repayment data from beta cardholders. Elena says gig workers can get $2,000 from competitors on day one.",
+      "takes": {
+        "cfo": "Higher lines mean more revenue and more losses. Show me the curve.",
+        "risk": "We have zero card repayment history on this population. Start the beta at $500 and earn the data.",
+        "eng": "Either way, tell us by Friday. The limit logic touches everything.",
+        "sales": "A $500 line tells our customers we don't trust them."
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Start at $500",
+          "summary": "Conservative lines now, increases after six months of data.",
+          "tags": [
+            "caution"
+          ],
+          "effect": {
+            "metrics": {
+              "risk": -10,
+              "demand": -8
+            },
+            "trust": {
+              "risk": 15,
+              "sales": -10
+            }
+          },
+          "resultText": "Priya sends a one-line email: 'Thank you.' Elena's waitlist survey shows a dip in intent."
+        },
+        {
+          "id": "B",
+          "label": "Match the market at $2,000",
+          "summary": "Compete on day one and manage losses as they come.",
+          "tags": [
+            "revenue",
+            "speed"
+          ],
+          "effect": {
+            "metrics": {
+              "risk": 15,
+              "demand": 12
+            },
+            "trust": {
+              "risk": -15,
+              "sales": 12,
+              "cfo": -5
+            },
+            "setFlags": [
+              "aggressive_limits"
+            ]
+          },
+          "resultText": "The closed beta switches to $2,000 lines, and Elena's team puts '$2,000 on day one' in every headline. Priya asks to see the loss model by week 6."
+        },
+        {
+          "id": "C",
+          "label": "Test both lines",
+          "summary": "Spend $150K to test $500 and $2,000 starting lines in the closed beta.",
+          "tags": [
+            "alignment"
+          ],
+          "effect": {
+            "budget": -150,
+            "metrics": {
+              "readiness": -5
+            },
+            "trust": {
+              "risk": 5,
+              "sales": 5,
+              "cfo": 5
+            },
+            "setFlags": [
+              "split_test"
+            ],
+            "schedule": [
+              {
+                "eventId": "split_test_results",
+                "inTurns": 2
+              }
+            ]
+          },
+          "resultText": "Nobody gets exactly what they wanted, and nobody is angry. Results land in four weeks."
+        }
+      ]
+    },
+    {
+      "id": "fraud_testing",
+      "turn": 3,
+      "weeks": "Weeks 5–6",
+      "title": "The Testing Gap",
+      "brief": "QA found that fraud-rule testing for the instant virtual card needs three more weeks. Taking them threatens the week 12 launch target. Skipping them exposes customers once wider access opens.",
+      "takes": {
+        "cfo": "A fraud incident costs more than a delay. I've seen the bills.",
+        "risk": "I won't sign off on untested fraud rules. That's not a negotiation.",
+        "eng": "We can run the tests or hit the week 12 target. Not both.",
+        "sales": "We've announced the week 12 target. Moving it is a story the press will write for us."
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Take the three weeks",
+          "summary": "Finish testing and absorb the schedule hit.",
+          "tags": [
+            "caution"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": -8,
+              "risk": -15,
+              "morale": -5
+            },
+            "trust": {
+              "risk": 10,
+              "eng": 5,
+              "sales": -10
+            }
+          },
+          "resultText": "Testing finds two rule gaps that would have been expensive. The team grinds to make up the time."
+        },
+        {
+          "id": "B",
+          "label": "Launch and monitor",
+          "summary": "Escalate past Priya's objection for CEO risk acceptance, hold the week 12 target, and run 24/7 launch monitoring with a risk kill-switch.",
+          "tags": [
+            "speed"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": 10,
+              "risk": 15
+            },
+            "trust": {
+              "risk": -20,
+              "eng": -5,
+              "sales": 5
+            },
+            "setFlags": [
+              "skipped_fraud_testing"
+            ],
+            "schedule": [
+              {
+                "eventId": "fraud_spike",
+                "inTurns": 3
+              },
+              {
+                "eventId": "fraud_spike_delayed",
+                "inTurns": 3
+              }
+            ]
+          },
+          "resultText": "You escalate to the CEO, who formally signs off on accepting the remaining fraud risk over Priya's written objection. The approval comes with strict conditions: 24/7 transaction monitoring, hourly velocity-rule checks once wider access opens, and unilateral authority for Priya to pause new card issuance if fraud losses breach her threshold."
+        },
+        {
+          "id": "C",
+          "label": "Negotiate a phased rollout",
+          "summary": "Expand virtual-card access beyond the closed beta to 10% of the waitlist while fraud testing finishes.",
+          "tags": [
+            "alignment"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": 5,
+              "risk": -5,
+              "demand": -5
+            },
+            "trust": {
+              "risk": 8,
+              "eng": 5,
+              "sales": -5
+            },
+            "setFlags": [
+              "phased_rollout"
+            ]
+          },
+          "resultText": "Priya agrees to open virtual-card access to 10% of the waitlist while the remaining fraud tests finish, provided losses stay under her threshold. Elena starts calling the waitlist 'exclusive.'"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "turn": 4,
+      "weeks": "Weeks 7–8",
+      "title": "The Marketing Bet",
+      "brief": "Halfway through the quarter, growth is ready to build momentum ahead of the week 12 launch target. Elena wants a creator campaign with gig-economy influencers, while a delivery app has offered a co-marketing partnership if Borough & Bay builds an integration.",
+      "briefVariants": [
+        {
+          "conditions": [
+            {
+              "type": "metric",
+              "key": "budget",
+              "op": "<=",
+              "value": 1450
+            }
+          ],
+          "text": "Halfway through the quarter, early commitments have already cut into the $2M budget as growth pushes for momentum ahead of the week 12 launch target. Elena wants a creator campaign with gig-economy influencers, while a delivery app has offered a co-marketing partnership if Borough & Bay builds an integration."
+        }
+      ],
+      "takes": {
+        "cfo": "Before I fund acquisition, how much are we keeping in reserve for launch week?",
+        "risk": "Make sure the creators don't promise anything our terms don't say.",
+        "eng": "An integration this late is a real project, not a side quest.",
+        "sales": "Creators reach our customers where they actually are. This is the moment."
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Fund the creator campaign",
+          "summary": "Spend $500K on influencer marketing.",
+          "tags": [
+            "revenue"
+          ],
+          "requires": [
+            {
+              "type": "metric",
+              "key": "budget",
+              "op": ">=",
+              "value": 500
+            }
+          ],
+          "requiresText": "Needs at least $500K remaining.",
+          "effect": {
+            "budget": -500,
+            "metrics": {
+              "demand": 20
+            },
+            "trust": {
+              "cfo": -15,
+              "sales": 15
+            }
+          },
+          "resultText": "The first creator video hits a million views. Dana reforecasts the quarter."
+        },
+        {
+          "id": "B",
+          "label": "Take the delivery-app partnership",
+          "summary": "Low cost, strong reach, but engineering has to build the integration.",
+          "tags": [
+            "alignment",
+            "revenue"
+          ],
+          "effect": {
+            "budget": -100,
+            "metrics": {
+              "demand": 12,
+              "readiness": -8
+            },
+            "trust": {
+              "eng": -10,
+              "sales": 5,
+              "cfo": 5
+            },
+            "setFlags": [
+              "partner_integration"
+            ]
+          },
+          "resultText": "The partnership announcement lands well. Marcus pulls two engineers off launch work to build it."
+        },
+        {
+          "id": "C",
+          "label": "Go organic with referrals",
+          "summary": "A referral waitlist with a small bonus for each sign-up.",
+          "tags": [
+            "caution"
+          ],
+          "effect": {
+            "budget": -50,
+            "metrics": {
+              "demand": 5
+            },
+            "trust": {
+              "cfo": 12,
+              "sales": -10
+            }
+          },
+          "resultText": "Referrals trickle in steadily. Elena forwards you a rival's billboard without comment."
+        }
+      ]
+    },
+    {
+      "id": "burnout",
+      "turn": 5,
+      "weeks": "Weeks 9–10",
+      "title": "Running Hot",
+      "brief": "Marcus pulls you aside. The team has worked four straight weekends, and two senior engineers are interviewing elsewhere.",
+      "briefVariants": [
+        {
+          "conditions": [
+            {
+              "type": "flag",
+              "key": "early_pay_deferred",
+              "is": true
+            },
+            {
+              "type": "flag",
+              "key": "eng_breakthrough",
+              "is": true
+            },
+            {
+              "type": "metric",
+              "key": "morale",
+              "op": ">=",
+              "value": 65
+            }
+          ],
+          "text": "Marcus pulls you aside before the final stretch. Deferring Early Pay and reusing Borough & Bay's debit-card rails kept the team healthy, but launch-readiness hardening is ramping up—and two senior engineers who led the breakthrough just took calls from outside recruiters."
+        },
+        {
+          "conditions": [
+            {
+              "type": "flag",
+              "key": "early_pay_deferred",
+              "is": true
+            },
+            {
+              "type": "metric",
+              "key": "morale",
+              "op": ">=",
+              "value": 65
+            }
+          ],
+          "text": "Marcus pulls you aside before the final stretch. Deferring Early Pay spared the team the worst crunch, but the last four weeks of launch hardening are stacking up—and two senior engineers are fielding outside recruiter calls before the sprint turns into weekends."
+        },
+        {
+          "conditions": [
+            {
+              "type": "metric",
+              "key": "morale",
+              "op": ">=",
+              "value": 65
+            }
+          ],
+          "text": "Marcus pulls you aside before the final stretch. The team is holding up so far, but the last four weeks of launch hardening are piling on—and two senior engineers are fielding recruiter calls as weekend work looms."
+        },
+        {
+          "conditions": [
+            {
+              "type": "flag",
+              "key": "early_pay_deferred",
+              "is": false
+            },
+            {
+              "type": "metric",
+              "key": "morale",
+              "op": "<=",
+              "value": 55
+            }
+          ],
+          "text": "Marcus pulls you aside. Keeping all three features in scope has pushed the team through four straight weekends, and two senior engineers are actively interviewing elsewhere."
+        }
+      ],
+      "takes": {
+        "cfo": "Retention bonuses are cheaper than rehiring. Barely.",
+        "risk": "Tired engineers make the mistakes my team has to clean up.",
+        "eng": "I need you to choose: the team or the timeline.",
+        "sales": "Four weeks. We're so close. Can they hold on four more weeks?"
+      },
+      "takeVariants": {
+        "risk": [
+          {
+            "conditions": [
+              {
+                "type": "metric",
+                "key": "morale",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "text": "Even a rested team makes launch-month mistakes if you suddenly throw weekend crunch at them."
+          }
+        ],
+        "eng": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "early_pay_deferred",
+                "is": true
+              },
+              {
+                "type": "flag",
+                "key": "eng_breakthrough",
+                "is": true
+              },
+              {
+                "type": "metric",
+                "key": "morale",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "text": "Cutting Early Pay and landing that debit-rails reuse bought us breathing room. Don't burn it in the last month—protect our weekends or lock down retention before we lose the people who built it."
+          },
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "early_pay_deferred",
+                "is": true
+              },
+              {
+                "type": "metric",
+                "key": "morale",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "text": "Deferring Early Pay kept us upright, and I want to keep it that way. Either protect weekends for the last four weeks or fund retention before recruiters pick us apart."
+          },
+          {
+            "conditions": [
+              {
+                "type": "metric",
+                "key": "morale",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "text": "We've stayed healthy so far. Decide now whether we protect weekends through launch or pay to keep senior engineers from walking."
+          }
+        ],
+        "sales": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "early_pay_deferred",
+                "is": true
+              },
+              {
+                "type": "metric",
+                "key": "morale",
+                "op": ">=",
+                "value": 65
+              }
+            ],
+            "text": "We already gave up Early Pay to keep this schedule. Hold the final four weeks—we can't give up more scope before launch."
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Ban weekend work and cut scope",
+          "summary": "Protect the team and drop the last stretch features.",
+          "summaryVariants": [
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "early_pay_deferred",
+                  "is": true
+                }
+              ],
+              "text": "Protect weekends for the final sprint and trim secondary polish while keeping the virtual card and 3% cashback intact."
+            }
+          ],
+          "tags": [
+            "people"
+          ],
+          "effect": {
+            "metrics": {
+              "morale": 20,
+              "readiness": -10,
+              "demand": -5
+            },
+            "trust": {
+              "eng": 15,
+              "sales": -8
+            }
+          },
+          "resultText": "The team takes its first full weekend off in a month. Two stretch features move to the post-launch backlog while the core card stays on track.",
+          "resultTextVariants": [
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "early_pay_deferred",
+                  "is": true
+                },
+                {
+                  "type": "flag",
+                  "key": "eng_breakthrough",
+                  "is": true
+                },
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Marcus locks in no-weekend guardrails for the final sprint, preserving the momentum from the debit-rails breakthrough. Both senior engineers turn down the recruiter calls; the instant virtual card and 3% cashback stay intact, while secondary onboarding polish and analytics move to the post-launch backlog."
+            },
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "early_pay_deferred",
+                  "is": true
+                },
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Marcus locks in no-weekend guardrails for the final four weeks, and both senior engineers pass on the recruiter calls. The instant virtual card and 3% cashback stay in launch scope, while secondary onboarding polish and analytics move to the post-launch backlog."
+            },
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "early_pay_deferred",
+                  "is": true
+                }
+              ],
+              "text": "The team gets its weekends back. The instant virtual card and 3% cashback stay in launch scope, while secondary polish and stretch work move to the post-launch backlog."
+            },
+            {
+              "conditions": [
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Marcus locks in no-weekend guardrails before crunch can set in, and both senior engineers turn down recruiter calls. Two stretch features move to the post-launch backlog."
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "Pay retention bonuses",
+          "summary": "$250K to keep the team together through launch.",
+          "tags": [
+            "people"
+          ],
+          "requires": [
+            {
+              "type": "metric",
+              "key": "budget",
+              "op": ">=",
+              "value": 250
+            }
+          ],
+          "requiresText": "Needs at least $250K remaining.",
+          "effect": {
+            "budget": -250,
+            "metrics": {
+              "morale": 10
+            },
+            "trust": {
+              "eng": 8,
+              "cfo": -10
+            }
+          },
+          "resultText": "Both engineers withdraw from their outside interviews and commit through launch. Marcus says, 'Money helps. Sleep would help more.'",
+          "resultTextVariants": [
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "eng_breakthrough",
+                  "is": true
+                },
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Both engineers turn down the recruiter calls and lock in through launch week, keeping the debit-rails team intact. Marcus says, 'Money keeps them in their seats—just don't waste the breathing room we earned.'"
+            },
+            {
+              "conditions": [
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Both engineers pass on the recruiter calls and commit through launch week. Marcus says, 'Money keeps them in their seats—just hold the line on scope so we don't burn them out now.'"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "Push through to launch",
+          "summary": "Ask for four more weeks of full effort.",
+          "summaryVariants": [
+            {
+              "conditions": [
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Ask the team to put in weekend sprints for the final four weeks."
+            }
+          ],
+          "tags": [
+            "speed"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": 12,
+              "morale": -20
+            },
+            "trust": {
+              "eng": -15,
+              "sales": 5
+            },
+            "setFlags": [
+              "burnout"
+            ]
+          },
+          "resultText": "Velocity jumps, and so do the late-night team chat alerts. Marcus stops pushing back in stand-up and starts logging attrition risk.",
+          "resultTextVariants": [
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "eng_breakthrough",
+                  "is": true
+                },
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Velocity jumps, and so do the late-night team chat alerts. Asking a rested team to burn weekends anyway spends the goodwill from the debit-rails breakthrough in a single week."
+            },
+            {
+              "conditions": [
+                {
+                  "type": "metric",
+                  "key": "morale",
+                  "op": ">=",
+                  "value": 65
+                }
+              ],
+              "text": "Velocity jumps, and so do the late-night team chat alerts. Asking a healthy team to sprint through weekends spends the goodwill you earned earlier in the quarter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go_no_go",
+      "turn": 6,
+      "weeks": "Weeks 11–12",
+      "title": "Go / No-Go",
+      "brief": "The week 12 launch target is days away, and everyone is in the room to decide how wider access opens beyond the closed beta. The press release is drafted, and the Monday 9 a.m. announcement is queued.",
+      "briefVariants": [
+        {
+          "conditions": [
+            {
+              "type": "flag",
+              "key": "phased_rollout",
+              "is": true
+            }
+          ],
+          "text": "The week 12 launch target is days away, and everyone is in the room to decide how to expand beyond the closed beta and the first 10% of the waitlist. The press release is drafted, and the Monday 9 a.m. announcement is queued."
+        }
+      ],
+      "takes": {
+        "cfo": "My only ask: no surprises after we hit send.",
+        "risk": "Tell me what we'll do in the first hour if something breaks.",
+        "eng": "We're as ready as we're going to be on this timeline.",
+        "sales": "The waitlist is warm. A week from now, it won't be."
+      },
+      "options": [
+        {
+          "id": "A",
+          "label": "Launch to everyone",
+          "summary": "Open public access on the week 12 target.",
+          "tags": [
+            "speed"
+          ],
+          "effect": {
+            "metrics": {
+              "demand": 8,
+              "risk": 5
+            },
+            "trust": {
+              "sales": 10
+            }
+          },
+          "resultText": "Public access opens at 9 a.m. Monday. Applications start pouring in before the coffee's done."
+        },
+        {
+          "id": "B",
+          "label": "Launch to the waitlist first",
+          "summary": "Open full-waitlist access on the week 12 target, then open to the public two weeks later.",
+          "tags": [
+            "caution",
+            "alignment"
+          ],
+          "effect": {
+            "metrics": {
+              "demand": -5,
+              "risk": -10
+            },
+            "trust": {
+              "risk": 10,
+              "sales": -5
+            }
+          },
+          "resultText": "You open Dayline to the full waitlist on Monday and hold public access for two weeks. Elena calls it 'a soft open.' Priya calls it 'sensible.'",
+          "resultTextVariants": [
+            {
+              "conditions": [
+                {
+                  "type": "flag",
+                  "key": "phased_rollout",
+                  "is": true
+                }
+              ],
+              "text": "You expand from the initial 10% slice to the full waitlist on Monday and hold public access for two weeks. Elena calls it 'a soft open.' Priya calls it 'sensible.'"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "Slip two weeks",
+          "summary": "Delay wider access by two weeks and spend $150K to test and harden the fraud rules before opening.",
+          "tags": [
+            "caution",
+            "people"
+          ],
+          "effect": {
+            "budget": -150,
+            "metrics": {
+              "readiness": 12,
+              "risk": -8,
+              "demand": -12
+            },
+            "trust": {
+              "cfo": -10,
+              "sales": -15,
+              "eng": 5
+            },
+            "setFlags": [
+              "delayed_launch"
+            ]
+          },
+          "resultText": "Wider access slips two weeks past the week 12 target while the team runs a hardening sprint. The press release gets a new date, and Elena takes a long walk around the block."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "contractor_ramp",
+      "kind": "scheduled",
+      "title": "Slow Ramp",
+      "text": "The contractors take longer to get up to speed than promised. Marcus's team spends a week onboarding instead of building.",
+      "effect": {
+        "metrics": {
+          "readiness": -6,
+          "morale": -5
+        },
+        "trust": {
+          "eng": -5
+        }
+      }
+    },
+    {
+      "id": "split_test_results",
+      "kind": "scheduled",
+      "title": "The Split-Test Results",
+      "text": "Four weeks of closed-beta repayment data are in.",
+      "outcomes": [
+        {
+          "chance": 0.6,
+          "text": "Higher lines drove more sign-ups with no meaningful rise in missed payments. Both sides call it a win.",
+          "effect": {
+            "metrics": {
+              "demand": 8,
+              "risk": -3
+            },
+            "trust": {
+              "sales": 5,
+              "risk": 5
+            }
+          }
+        },
+        {
+          "chance": 0.4,
+          "text": "Higher lines showed early missed payments in the closed beta. You set the launch line at $500 with a clear path to increases, backed by data.",
+          "effect": {
+            "metrics": {
+              "demand": 3,
+              "risk": -5
+            },
+            "trust": {
+              "risk": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fraud_spike",
+      "kind": "scheduled",
+      "title": "Fraud Ring",
+      "text": "Wider access opens on the week 12 target, and launch-week fraud monitoring lights up.",
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "delayed_launch",
+          "is": false
+        }
+      ],
+      "outcomes": [
+        {
+          "chance": 0.6,
+          "text": "A fraud ring finds the gap in the untested rules as wider access opens. Losses spike, Priya invokes her pause authority, and the story reaches a fintech newsletter.",
+          "effect": {
+            "metrics": {
+              "risk": 15,
+              "demand": -10
+            },
+            "trust": {
+              "risk": -10,
+              "cfo": -5
+            }
+          }
+        },
+        {
+          "chance": 0.4,
+          "text": "Hourly velocity-rule monitoring catches a fraud ring in its first hour before Priya has to pause issuance. You got lucky, and everyone in the room knows it.",
+          "effect": {
+            "metrics": {
+              "risk": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fraud_spike_delayed",
+      "kind": "scheduled",
+      "title": "Fraud Ring",
+      "text": "Two weeks later, wider access opens and live fraud monitoring lights up.",
+      "timing": {
+        "statusLabel": "Two weeks after the launch target",
+        "eyebrowLabel": "At delayed opening"
+      },
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "delayed_launch",
+          "is": true
+        }
+      ],
+      "outcomes": [
+        {
+          "chance": 0.3,
+          "text": "Two weeks later, wider access opens and a fraud ring slips past a velocity-rule gap the hardening sprint missed. Losses spike, Priya invokes her pause authority, and the story reaches a fintech newsletter.",
+          "effect": {
+            "metrics": {
+              "risk": 15,
+              "demand": -10
+            },
+            "trust": {
+              "risk": -10,
+              "cfo": -5
+            }
+          }
+        },
+        {
+          "chance": 0.7,
+          "text": "Two weeks later, wider access opens and the hardened rules catch a coordinated synthetic-ID ring in its first hour. Losses stay contained, and Priya nods once.",
+          "effect": {
+            "metrics": {
+              "risk": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "early_delinquency",
+      "kind": "random",
+      "title": "Early Missed Payments",
+      "text": "Closed-beta cardholders with $2,000 lines are missing payments at twice the projected rate.",
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "aggressive_limits",
+          "is": true
+        },
+        {
+          "type": "turn",
+          "op": ">=",
+          "value": 4
+        }
+      ],
+      "chance": 0.5,
+      "weight": 3,
+      "effect": {
+        "metrics": {
+          "risk": 10
+        },
+        "trust": {
+          "cfo": -8,
+          "risk": -5
+        }
+      }
+    },
+    {
+      "id": "regulator_inquiry",
+      "kind": "random",
+      "title": "A Letter from the Regulator",
+      "text": "A state regulator asks for documentation on your underwriting and fraud controls. Priya's team drops everything to respond.",
+      "conditions": [
+        {
+          "type": "metric",
+          "key": "risk",
+          "op": ">=",
+          "value": 70
+        },
+        {
+          "type": "trust",
+          "key": "risk",
+          "op": "<",
+          "value": 35
+        }
+      ],
+      "weight": 5,
+      "effect": {
+        "budget": -100,
+        "metrics": {
+          "readiness": -10
+        },
+        "trust": {
+          "risk": -5
+        }
+      }
+    },
+    {
+      "id": "key_departure",
+      "kind": "random",
+      "title": "Resignation",
+      "text": "Your most senior engineer resigns. Their goodbye message thanks the team and pointedly not the timeline.",
+      "textVariants": [
+        {
+          "conditions": [
+            {
+              "type": "flag",
+              "key": "burnout",
+              "is": true
+            }
+          ],
+          "text": "Your most senior engineer resigns after the push-through mandate. Their goodbye message thanks the team and pointedly not the timeline."
+        }
+      ],
+      "conditions": [
+        {
+          "type": "metric",
+          "key": "morale",
+          "op": "<",
+          "value": 35
+        }
+      ],
+      "weight": 5,
+      "effect": {
+        "metrics": {
+          "readiness": -15,
+          "morale": -5
+        },
+        "trust": {
+          "eng": -10
+        }
+      }
+    },
+    {
+      "id": "competitor_launch",
+      "kind": "random",
+      "title": "A Rival Moves First",
+      "text": "A well-funded competitor announces a 4% cashback card for gig workers, launching a month before your week 12 target.",
+      "conditions": [
+        {
+          "type": "turn",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "type": "turn",
+          "op": "<=",
+          "value": 4
+        }
+      ],
+      "chance": 0.35,
+      "weight": 2,
+      "choices": [
+        {
+          "id": "A",
+          "label": "Match on cashback",
+          "tags": [
+            "revenue"
+          ],
+          "effect": {
+            "budget": -200,
+            "metrics": {
+              "demand": 8
+            },
+            "trust": {
+              "cfo": -8,
+              "sales": 8
+            }
+          },
+          "resultText": "You match at 4%. Dana updates the unit economics and doesn't love them."
+        },
+        {
+          "id": "B",
+          "label": "Hold your positioning",
+          "tags": [
+            "caution"
+          ],
+          "effect": {
+            "metrics": {
+              "demand": -8
+            },
+            "trust": {
+              "cfo": 5,
+              "sales": -5
+            }
+          },
+          "resultText": "You lean into Borough & Bay's banking app as the reason to choose Dayline. Some of the waitlist wanders off."
+        }
+      ]
+    },
+    {
+      "id": "viral_moment",
+      "kind": "random",
+      "title": "Going Viral",
+      "text": "A delivery driver's video about the Dayline waitlist takes off. Sign-ups double overnight.",
+      "textVariants": [
+        {
+          "conditions": [
+            {
+              "type": "flag",
+              "key": "phased_rollout",
+              "is": true
+            }
+          ],
+          "text": "A delivery driver's video showing off an early virtual card from the 10% waitlist wave takes off. Sign-ups double overnight."
+        }
+      ],
+      "conditions": [
+        {
+          "type": "metric",
+          "key": "demand",
+          "op": ">=",
+          "value": 65
+        }
+      ],
+      "chance": 0.5,
+      "effect": {
+        "metrics": {
+          "demand": 10
+        },
+        "trust": {
+          "sales": 5
+        }
+      }
+    },
+    {
+      "id": "sales_escalation",
+      "kind": "random",
+      "title": "Over Your Head",
+      "text": "Elena takes her concerns about the launch straight to the CEO. You get a calendar invite titled 'Quick sync.'",
+      "conditions": [
+        {
+          "type": "trust",
+          "key": "sales",
+          "op": "<",
+          "value": 35
+        }
+      ],
+      "weight": 4,
+      "choices": [
+        {
+          "id": "A",
+          "label": "Build a joint plan with Elena",
+          "tags": [
+            "alignment"
+          ],
+          "effect": {
+            "metrics": {
+              "readiness": -5
+            },
+            "trust": {
+              "sales": 15
+            }
+          },
+          "resultText": "You spend a day rebuilding the go-to-market plan together. It costs time and earns trust."
+        },
+        {
+          "id": "B",
+          "label": "Stand by your calls",
+          "tags": [
+            "caution"
+          ],
+          "effect": {
+            "trust": {
+              "sales": -5,
+              "cfo": 5
+            }
+          },
+          "resultText": "The CEO backs you, for now. Elena stops cc'ing you on growth updates."
+        }
+      ]
+    },
+    {
+      "id": "eng_breakthrough",
+      "kind": "random",
+      "title": "A Shortcut That Isn't One",
+      "text": "A rested, motivated team finds a way to reuse Borough & Bay's debit-card processing for the virtual card. Weeks of work disappear.",
+      "conditions": [
+        {
+          "type": "metric",
+          "key": "morale",
+          "op": ">=",
+          "value": 70
+        },
+        {
+          "type": "trust",
+          "key": "eng",
+          "op": ">=",
+          "value": 60
+        },
+        {
+          "type": "turn",
+          "op": ">=",
+          "value": 3
+        },
+        {
+          "type": "turn",
+          "op": "<=",
+          "value": 5
+        }
+      ],
+      "chance": 0.6,
+      "weight": 2,
+      "effect": {
+        "metrics": {
+          "readiness": 10
+        },
+        "setFlags": [
+          "eng_breakthrough"
+        ]
+      }
+    },
+    {
+      "id": "partner_api_delay",
+      "kind": "random",
+      "title": "Moving Target",
+      "text": "The delivery app changes its API halfway through the integration. Marcus's team starts over on the connector.",
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "partner_integration",
+          "is": true
+        },
+        {
+          "type": "turn",
+          "op": "<=",
+          "value": 5
+        }
+      ],
+      "chance": 0.5,
+      "weight": 3,
+      "effect": {
+        "metrics": {
+          "readiness": -10
+        },
+        "trust": {
+          "eng": -5
+        }
+      }
+    },
+    {
+      "id": "ceo_funding",
+      "kind": "random",
+      "title": "Reserve Released",
+      "text": "With the CFO's backing and strong waitlist numbers, the CEO releases $300K from the reserve for launch.",
+      "conditions": [
+        {
+          "type": "trust",
+          "key": "cfo",
+          "op": ">=",
+          "value": 65
+        },
+        {
+          "type": "metric",
+          "key": "demand",
+          "op": ">=",
+          "value": 55
+        }
+      ],
+      "weight": 2,
+      "effect": {
+        "budget": 300
+      }
+    },
+    {
+      "id": "audit_finding",
+      "kind": "random",
+      "title": "Audit Finding",
+      "text": "Internal audit flags gaps in the launch documentation. Your team spends a week writing it up.",
+      "conditions": [
+        {
+          "type": "trust",
+          "key": "risk",
+          "op": "<",
+          "value": 40
+        },
+        {
+          "type": "turn",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "chance": 0.5,
+      "weight": 2,
+      "effect": {
+        "budget": -50,
+        "metrics": {
+          "readiness": -5
+        },
+        "trust": {
+          "risk": -5
+        }
+      }
+    },
+    {
+      "id": "waitlist_surge",
+      "kind": "random",
+      "title": "The Velvet Rope",
+      "text": "Expanding early virtual-card access to 10% of the waitlist makes Dayline feel exclusive. People share invite codes like concert tickets.",
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "phased_rollout",
+          "is": true
+        },
+        {
+          "type": "metric",
+          "key": "demand",
+          "op": ">=",
+          "value": 45
+        }
+      ],
+      "chance": 0.6,
+      "weight": 2,
+      "effect": {
+        "metrics": {
+          "demand": 8
+        },
+        "trust": {
+          "sales": 5
+        }
+      }
+    },
+    {
+      "id": "cfo_spend_freeze",
+      "kind": "random",
+      "title": "Spending Freeze",
+      "text": "Dana freezes discretionary spending for the rest of the quarter.",
+      "conditions": [
+        {
+          "type": "metric",
+          "key": "budget",
+          "op": "<",
+          "value": 900
+        },
+        {
+          "type": "turn",
+          "op": "<=",
+          "value": 5
+        }
+      ],
+      "weight": 4,
+      "choices": [
+        {
+          "id": "A",
+          "label": "Accept the freeze",
+          "tags": [
+            "caution"
+          ],
+          "effect": {
+            "metrics": {
+              "demand": -5
+            },
+            "trust": {
+              "cfo": 10
+            }
+          },
+          "resultText": "You cancel the launch party and two ad buys. Dana notices."
+        },
+        {
+          "id": "B",
+          "label": "Argue for an exception",
+          "tags": [
+            "revenue"
+          ],
+          "effect": {
+            "budget": 150,
+            "trust": {
+              "cfo": -15
+            }
+          },
+          "resultText": "You win $150K back after a tense meeting. Dana won't forget it."
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "maxRandomEventsPerTurn": 1,
+    "scheduledBlocksRandom": true,
+    "archetype": {
+      "balancerMaxShare": 0.25,
+      "tieBreak": "mostRecent"
+    }
+  },
+  "scoring": {
+    "weights": {
+      "readiness": 0.3,
+      "demand": 0.25,
+      "safety": 0.25,
+      "morale": 0.1,
+      "trust": 0.1
+    },
+    "budgetModifiers": [
+      {
+        "minBudget": 800,
+        "bonus": 5,
+        "text": "Came in well under budget."
+      },
+      {
+        "minBudget": 200,
+        "bonus": 0,
+        "text": "Landed close to budget."
+      },
+      {
+        "minBudget": 0,
+        "bonus": -8,
+        "text": "Ran the budget to the bone."
+      }
+    ],
+    "gates": [
+      {
+        "id": "regulatory_hold",
+        "conditions": [
+          {
+            "type": "metric",
+            "key": "risk",
+            "op": ">=",
+            "value": 85
+          }
+        ],
+        "tierId": "halted"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "breakout",
+        "minScore": 70,
+        "title": "Breakout Launch",
+        "text": "Dayline by Borough & Bay beats its first-month targets, and the trade press calls it the gig-economy card to beat.",
+        "textVariants": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "delayed_launch",
+                "is": true
+              }
+            ],
+            "text": "Even after slipping wider access by two weeks, Dayline by Borough & Bay beats its first-month targets, and the trade press calls it the gig-economy card to beat."
+          }
+        ]
+      },
+      {
+        "id": "solid",
+        "minScore": 60,
+        "title": "Solid Launch",
+        "text": "By the end of the first month, Dayline by Borough & Bay has steady adoption, with gig workers coming back to the card for gas, gear, and everyday bills. Not a headline, but a real foundation.",
+        "textVariants": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "delayed_launch",
+                "is": true
+              }
+            ],
+            "text": "After the two-week slip, Dayline by Borough & Bay settles into steady adoption by the end of the first month, with gig workers coming back to the card for gas, gear, and everyday bills. Later than targeted, but a real foundation."
+          }
+        ]
+      },
+      {
+        "id": "rocky",
+        "minScore": 52,
+        "title": "Rocky Launch",
+        "text": "The card ships, but launch week is a mix of support tickets and apologies.",
+        "textVariants": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "delayed_launch",
+                "is": true
+              }
+            ],
+            "text": "Even after the two-week slip, wider access opens to a mix of support tickets and apologies."
+          }
+        ]
+      },
+      {
+        "id": "stumble",
+        "minScore": 0,
+        "title": "Stumble",
+        "text": "Dayline launches to a quiet market and a loud post-mortem.",
+        "textVariants": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "delayed_launch",
+                "is": true
+              }
+            ],
+            "text": "Two weeks past the week 12 target, Dayline opens to a quiet market and a loud post-mortem."
+          }
+        ]
+      },
+      {
+        "id": "halted",
+        "minScore": 0,
+        "title": "Regulatory Hold",
+        "text": "Two days after wider access opens, Borough & Bay pauses new Dayline applications at a regulator's request.",
+        "textVariants": [
+          {
+            "conditions": [
+              {
+                "type": "flag",
+                "key": "delayed_launch",
+                "is": true
+              }
+            ],
+            "text": "Even after the two-week delay, Borough & Bay pauses new Dayline applications two days after wider access opens at a regulator's request."
+          }
+        ],
+        "gateOnly": true
+      }
+    ]
+  },
+  "archetypes": [
+    {
+      "id": "shipper",
+      "tag": "speed",
+      "title": "The Shipper",
+      "text": "You treated the date as a promise and kept it, whatever it cost."
+    },
+    {
+      "id": "guardian",
+      "tag": "caution",
+      "title": "The Guardian",
+      "text": "You protected the customer and the company, even when it slowed you down."
+    },
+    {
+      "id": "coach",
+      "tag": "people",
+      "title": "The Coach",
+      "text": "You bet that a healthy team ships a better product."
+    },
+    {
+      "id": "rainmaker",
+      "tag": "revenue",
+      "title": "The Rainmaker",
+      "text": "You chased demand and dared everyone else to keep up."
+    },
+    {
+      "id": "diplomat",
+      "tag": "alignment",
+      "title": "The Diplomat",
+      "text": "You found the option everyone could live with, again and again."
+    },
+    {
+      "id": "balancer",
+      "tag": "tie",
+      "title": "The Balancer",
+      "text": "No single instinct ran your quarter. You read each room on its own terms."
+    }
+  ]
+}
